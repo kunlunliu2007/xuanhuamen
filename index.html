@@ -116,6 +116,12 @@
     <p>轻点右下角释放技能<span class="key-note">（E）</span>。守城可引爆油车。追击时打破完颜宗望的护甲，两马相交，见金圈点一下战场。初合架刀，再合斩将。</p>
     <div class="line"><label for="quality">画质</label><select id="quality"><option value="auto">自适应</option><option value="high">高精度</option><option value="low">流畅</option></select>
     <button id="clean">隐藏 HUD</button></div>
+    <div id="traffic-setting" hidden>
+      <div class="line">
+        <label for="traffic"><small>Google Analytics · 统计访问与开玩</small></label>
+        <input id="traffic" type="checkbox" style="margin-left:auto;min-width:22px;height:22px;accent-color:#906537">
+      </div>
+    </div>
     <div class="line"><small id="fps-badge"></small><button id="home">返回主界面</button></div>
     <button class="primary" id="resume">继续战役</button>
   </section>
@@ -132,5 +138,67 @@
   <img alt="大宋新史战报原图">
   <form method="dialog"><span>长按图片保存战报</span><button>关闭</button></form>
 </dialog>
+<script>
+// Only the published game uses this stream. The local preview, QA runs and other Pages projects stay isolated.
+(() => {
+  const root = 'https://kunlunliu2007.github.io/xuanhuamen/';
+  const here = new URL(location.href);
+  if (![root, root + 'index.html'].includes(here.origin + here.pathname) ||
+      here.searchParams.has('qa') || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  const id = 'G-C0M49Q7FF7', key = 'xuanhuamen:analytics', disable = 'ga-disable-' + id;
+  const toggle = document.getElementById('traffic');
+  let loaded = false, started = false;
+  try { toggle.checked = localStorage.getItem(key) !== 'off'; } catch { toggle.checked = false; }
+  document.getElementById('traffic-setting').hidden = false;
+  const url = new URL(root);
+  const allowed = {utm_source:['x','xiaohongshu','qa'],utm_medium:['social','test'],utm_campaign:['xuanhuamen_launch','smoke_test']};
+  for (const [name, values] of Object.entries(allowed)) {
+    const value = here.searchParams.get(name);
+    if (values.includes(value)) url.searchParams.set(name, value);
+  }
+  if (here.hash === '#duel') url.hash = 'duel';
+  let referrer = '';
+  try { referrer = new URL(document.referrer).origin + '/'; } catch {}
+  function gtag() { (window.dataLayer ||= []).push(arguments); }
+  function apply() {
+    window[disable] = !toggle.checked;
+    if (!toggle.checked) {
+      for (const cookie of document.cookie.split(';')) {
+        const name = cookie.trim().split('=')[0];
+        if (name.startsWith('xhm_ga')) document.cookie = name + '=; Max-Age=0; Path=/xuanhuamen/; Secure';
+      }
+      return;
+    }
+    if (loaded) return;
+    loaded = true;
+    gtag('js', new Date());
+    gtag('config', id, {
+      page_location:url.href, page_referrer:referrer,
+      cookie_domain:'none', cookie_path:'/xuanhuamen/', cookie_prefix:'xhm',
+      allow_google_signals:false, allow_ad_personalization_signals:false
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'origin';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
+  }
+  toggle.addEventListener('change', () => {
+    try { localStorage.setItem(key, toggle.checked ? 'on' : 'off'); } catch {}
+    apply();
+  });
+  // Count only the first successful entry per page, including direct duel links.
+  document.addEventListener('click', e => {
+    if (started || !toggle.checked || !['film','play'].includes(document.body.dataset.phase)) return;
+    const button = e.target.closest('button');
+    const entry = {start:here.hash === '#duel' ? 'duel' : 'campaign',
+      'btn-enter-duel':'duel','btn-enter-wall':'wall','btn-enter-cavalry':'cavalry'}[button?.id];
+    if (!entry) return;
+    started = true;
+    gtag('event', 'game_start', {send_to:id, entry_point:entry});
+  });
+  apply();
+})();
+</script>
 </body>
 </html>
