@@ -171,12 +171,15 @@
     }
     if (loaded) return;
     loaded = true;
-    gtag('js', new Date());
-    gtag('config', id, {
+    // Set storage options before Google initializes cookies on this shared Pages host.
+    const settings = {
       page_location:url.href, page_referrer:referrer,
       cookie_domain:'none', cookie_path:'/xuanhuamen/', cookie_prefix:'xhm',
       allow_google_signals:false, allow_ad_personalization_signals:false
-    });
+    };
+    for (const [name, value] of Object.entries(settings)) gtag('set', name, value);
+    gtag('js', new Date());
+    gtag('config', id, settings);
     const script = document.createElement('script');
     script.async = true;
     script.referrerPolicy = 'origin';
