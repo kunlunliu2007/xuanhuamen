@@ -7,8 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:,">
 <title>汴京宣化门：一夫当关</title>
-  <script type="module" crossorigin src="./assets/index-C4px52oI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DKbpZoCp.css">
+<link rel="preload" as="image" href="./assets/gate-DMOeS0vE.webp" media="(orientation:portrait)" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/gate-wide-Dd2LDI-T.webp" media="(orientation:landscape)" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/titlemark-DZpu9bit.svg">
+  <script type="module" crossorigin src="./assets/index-LBbT7Vkj.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DldPH9S7.css">
 </head>
 <body data-phase="boot">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -22,19 +25,28 @@
   <symbol id="guard" viewBox="0 0 32 32"><path d="M16 2L4 7v9q1 8 12 14 11-6 12-14V7zM16 6l-8 4v6q0 5 8 10 8-5 8-10v-6z"/><path d="M16 9l4 6-4 7-4-7z" fill="currentColor"/></symbol>
   <symbol id="burst" viewBox="0 0 32 32"><path d="M13 29C-2 23 8 13 8 13s-1 5 2 5c-1-9 7-11 5-17 9 6 5 12 9 15 2-2 1-5 1-5s9 14-6 18c5-4 0-10-2-13 0 4-9 9-4 13Z"/></symbol>
   <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
-  <symbol id="gate" viewBox="0 0 58 49"><path d="M29 1v5M7 9q22 3 22-6 0 9 22 6l-5 5H12zm9 5v6m26-6v6M4 20q25 2 25-4 0 6 25 4l-5 5H9zm8 5v9m34-9v9M23 34v-9m12 0v9M3 47l3-13h46l3 13H35v-5a6 6 0 0 0-12 0v5z"/></symbol>
 </defs></svg>
 <canvas id="gl-canvas" aria-label="宣化门战场"></canvas>
 <canvas id="droplet-canvas" aria-hidden="true"></canvas>
 <canvas id="echo" hidden aria-hidden="true"></canvas>
-<div id="loading"><svg><use href="#gate"/></svg><span>汴京宣化门</span><small id="loading-message">战场载入中</small></div>
+<div id="loading" role="status">
+  <div class="preface">
+    <div class="inscription">靖康元年·冬</div>
+    <strong>汴京宣化门</strong>
+  </div>
+  <div class="loading-foot">
+    <i aria-hidden="true"></i>
+    <small id="loading-message">战场载入中</small>
+  </div>
+</div>
 <main id="start-curtain">
-  <div class="byline"><svg><use href="#gate"/></svg><div>靖康元年 <i></i> 冬</div></div>
   <section class="mast">
-    <div class="location"><span></span>汴京宣化门<span></span></div>
-    <h1 aria-label="一夫当关"><span>一</span><span>夫</span><span>当</span><span>关</span><i class="seal" aria-hidden="true"></i></h1>
-    <nav>
-      <button id="start" class="primary">开始战役</button>
+    <header>
+      <div class="inscription">汴京宣化门</div>
+      <h1 aria-label="一夫当关"><i class="seal" aria-hidden="true"></i></h1>
+    </header>
+    <nav aria-label="主菜单">
+      <button id="start">开始战役</button>
       <button id="chapters" aria-label="章节选择">选关</button>
       <button id="settings" aria-label="设置与操作">设置</button>
     </nav>
