@@ -10,8 +10,8 @@
 <link rel="preload" as="image" href="./assets/gate-DMOeS0vE.webp" media="(orientation:portrait)" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/gate-wide-Dd2LDI-T.webp" media="(orientation:landscape)" fetchpriority="high">
 <link rel="preload" as="image" href="./assets/titlemark-DZpu9bit.svg">
-  <script type="module" crossorigin src="./assets/index-DFS1cDaf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DldPH9S7.css">
+  <script type="module" crossorigin src="./assets/index-BWl0ez2Z.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DxXfaWCq.css">
 </head>
 <body data-phase="boot">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -123,15 +123,26 @@
     <button id="btn-enter-duel"><span>终</span>马上决战<small>四至五合 · 试演</small></button>
   </section>
   <section id="options">
+    <fieldset id="difficulty">
+      <legend>战役难度</legend>
+      <div class="levels">
+        <label><input type="radio" name="level" value="story"><span>入阵</span></label>
+        <label><input type="radio" name="level" value="normal" checked><span>死守</span></label>
+        <label><input type="radio" name="level" value="hard"><span>孤城</span></label>
+      </div>
+      <p id="level-hint" aria-live="polite"></p>
+    </fieldset>
+    <details id="instructions"><summary>操作指引</summary>
     <p>按住战场连射，拖动瞄准。点右下角用技能<span class="key-note">（E）</span>。</p>
     <p>按住左下角防御<span class="key-note">（空格）</span>。守城伏身加速散热，追击换弹时也能举盾。</p>
     <p>击倒抬梯兵就能截停云梯。架上城墙后点「推梯」<span class="key-note">（F）</span>。敌兵登城后，点他挥刀，再点出拳。趁他抬手可一击反制。</p>
     <p>与金帅交锋，虚招时等，金圈亮时点<span class="key-note">（F）</span>。前三合两次点中金区，第四合决胜。</p>
+    </details>
     <div class="line"><label for="quality">画质</label><select id="quality"><option value="auto">自适应</option><option value="high">高精度</option><option value="low">流畅</option></select>
     <button id="clean">隐藏 HUD</button></div>
     <div id="traffic-setting" hidden>
       <div class="line">
-        <label for="traffic"><small>Google Analytics · 统计访问与开玩</small></label>
+        <label for="traffic"><small>Google Analytics · 统计访问与关卡进度</small></label>
         <input id="traffic" type="checkbox" style="margin-left:auto;min-width:22px;height:22px;accent-color:#906537">
       </div>
     </div>
@@ -144,6 +155,7 @@
   <section>
     <div id="result-kicker" class="location"></div>
     <h2 id="result-title"></h2><p id="result-summary"></p>
+    <button id="ease" hidden></button>
     <nav><button class="primary" id="retry">重试本幕</button><button id="save">保存战报</button><button id="return" aria-label="返回主界面">主页</button></nav>
   </section>
 </section>
@@ -173,6 +185,9 @@
   let referrer = '';
   try { referrer = new URL(document.referrer).origin + '/'; } catch {}
   function gtag() { (window.dataLayer ||= []).push(arguments); }
+  window.trackBattle = (name,params) => {
+    if (toggle.checked && loaded) gtag('event', name, {...params,send_to:id});
+  };
   function apply() {
     window[disable] = !toggle.checked;
     if (!toggle.checked) {
