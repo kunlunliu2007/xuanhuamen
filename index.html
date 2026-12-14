@@ -7,8 +7,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:,">
 <title>汴京宣化门：一夫当关</title>
-  <script type="module" crossorigin src="./assets/index-CoC5No_T.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-QvEL7alg.css">
+  <script type="module" crossorigin src="./assets/index-BvNxtLHl.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DKbpZoCp.css">
 </head>
 <body data-phase="boot">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -96,9 +96,9 @@
 </div>
 <section id="showdown" aria-live="polite">
   <div class="opponent"><small><i id="round-number"></i><span id="round-name"></span></small><strong>完颜宗望</strong><small>气血 <b id="round-hp"></b></small></div>
-  <div class="command"><strong id="round-cue"></strong><small>点按战场<span class="key-note"> 或按 F</span></small></div>
+  <div class="command"><strong id="round-cue"></strong><span id="timing" hidden></span><small id="round-tip"></small></div>
   <button class="action" id="btn-clash" aria-keyshortcuts="F Space" hidden>
-    <strong id="clash-action"></strong><small>点按</small>
+    <strong id="clash-action"></strong><small id="clash-tip">点按</small>
   </button>
 </section>
 <dialog id="panel">
@@ -108,13 +108,13 @@
   <section id="chapter-list">
     <button id="btn-enter-wall"><span>壹</span>死守宣化门<small>90 秒</small></button>
     <button id="btn-enter-cavalry"><span>贰</span>策马追击<small>75 秒</small></button>
-    <button id="btn-enter-duel"><span>终</span>马上决战<small>两合 · 试演</small></button>
+    <button id="btn-enter-duel"><span>终</span>马上决战<small>四至五合 · 试演</small></button>
   </section>
   <section id="options">
     <p>按住战场连射，拖动瞄准。点右下角用技能<span class="key-note">（E）</span>。</p>
     <p>按住左下角防御<span class="key-note">（空格）</span>。守城伏身加速散热，追击换弹时也能举盾。</p>
-    <p>守城时点「推梯」<span class="key-note">（F）</span>。敌兵登城后，点他挥刀，再点出拳。趁他抬手可一击反制。</p>
-    <p>追上金帅，击破护甲。金圈亮时点一下战场，初合架刀，再合斩将。</p>
+    <p>击倒抬梯兵就能截停云梯。架上城墙后点「推梯」<span class="key-note">（F）</span>。敌兵登城后，点他挥刀，再点出拳。趁他抬手可一击反制。</p>
+    <p>与金帅交锋，虚招时等，金圈亮时点<span class="key-note">（F）</span>。前三合两次点中金区，第四合决胜。</p>
     <div class="line"><label for="quality">画质</label><select id="quality"><option value="auto">自适应</option><option value="high">高精度</option><option value="low">流畅</option></select>
     <button id="clean">隐藏 HUD</button></div>
     <div id="traffic-setting" hidden>
