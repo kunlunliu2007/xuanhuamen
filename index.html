@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#111519">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:,">
+<title>汴京宣化门：一夫当关</title>
+  <script type="module" crossorigin src="./assets/index-CI8ZRFC_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-HyuN32ja.css">
+</head>
+<body data-phase="boot">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+  <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16m8-16v16" stroke-width="3.2"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 3v18M11 8h6m-6 4h4M2 7h4m-4 5h4m-4 5h4"/></symbol>
+  <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/><path stroke-width="4" d="M8 3v4m8 3v4M9 17v4"/></symbol>
+  <symbol id="next" viewBox="0 0 30 20"><path d="M1 10h26M19 3l8 7-8 7"/></symbol>
+  <symbol id="guard" viewBox="0 0 32 32"><path d="M16 2L4 7v9q1 8 12 14 11-6 12-14V7zM16 6l-8 4v6q0 5 8 10 8-5 8-10v-6z"/><path d="M16 9l4 6-4 7-4-7z" fill="currentColor"/></symbol>
+  <symbol id="burst" viewBox="0 0 32 32"><path d="M13 29C-2 23 8 13 8 13s-1 5 2 5c-1-9 7-11 5-17 9 6 5 12 9 15 2-2 1-5 1-5s9 14-6 18c5-4 0-10-2-13 0 4-9 9-4 13Z"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="gate" viewBox="0 0 58 49"><path d="M29 1v5M7 9q22 3 22-6 0 9 22 6l-5 5H12zm9 5v6m26-6v6M4 20q25 2 25-4 0 6 25 4l-5 5H9zm8 5v9m34-9v9M23 34v-9m12 0v9M3 47l3-13h46l3 13H35v-5a6 6 0 0 0-12 0v5z"/></symbol>
+</defs></svg>
+<canvas id="gl-canvas" aria-label="宣化门战场"></canvas>
+<canvas id="droplet-canvas" aria-hidden="true"></canvas>
+<div id="loading"><svg><use href="#gate"/></svg><span>汴京宣化门</span><small id="loading-message">战场载入中</small></div>
+<main id="start-curtain">
+  <div class="byline"><svg><use href="#gate"/></svg><div>靖康元年 <i></i> 冬</div></div>
+  <section class="mast">
+    <div class="location"><span></span>汴京宣化门<span></span></div>
+    <h1 aria-label="一夫当关"><span>一</span><span>夫</span><span>当</span><span>关</span><i class="seal" aria-hidden="true"></i></h1>
+    <nav>
+      <button id="start" class="primary">开始战役</button>
+      <button id="chapters">章节选择</button>
+      <button id="settings">设置与操作</button>
+    </nav>
+  </section>
+
+</main>
+<div id="system">
+  <button id="sound" aria-label="切换声音" title="切换声音"><svg><use href="#audio"/></svg></button>
+  <button id="fullscreen" aria-label="全屏" title="切换全屏"><svg><use href="#expand"/></svg></button>
+  <button id="pause-btn" aria-label="暂停" title="暂停 (Esc)"><svg><use href="#pause"/></svg></button>
+</div>
+<div id="cinema">
+  <span id="location"></span>
+  <div id="eyelid"></div>
+  <div id="film-title">汴京无恙</div><div id="caption"></div>
+  <button id="skip">跳过 <svg><use href="#next"/></svg></button>
+</div>
+<div id="hud">
+  <div id="danger-edge"></div><div id="frost-blood"></div>
+  <header>
+    <section id="stage-hud">
+      <div class="stats">击杀 <strong id="kill-count">0</strong></div>
+      <div id="objective"><span id="stage-name"></span><strong id="stage-timer"></strong></div>
+      <div class="stats">生命 <strong id="hp-value">100%</strong></div>
+      <div id="progress"><div id="stage-progress-fill"></div><i></i><i></i><i></i><i></i></div>
+    </section>
+  </header>
+  <div id="volley-alert" aria-live="assertive"></div>
+  <div id="cover-indicator"></div>
+  <div id="reticle" aria-hidden="true">
+    <span></span><i></i><div id="hit-marker"></div>
+  </div>
+  <div id="target-readout">
+    <span id="target-tier-badge"></span><span id="target-name"></span>
+    <div class="track"><div id="target-hp-fill"></div></div>
+    <small id="duel-tip" hidden></small>
+  </div>
+  <div id="boss-guide"></div>
+  <div id="subtitle-bar" aria-live="polite"></div>
+  <button id="btn-dodge" class="action" aria-keyshortcuts="Space">
+    <svg><use href="#guard"/></svg><strong id="dodge-label"></strong><small>按住</small><kbd>Space</kbd>
+  </button>
+  <aside id="armory">
+    <div id="weapon-title"></div>
+    <strong id="ammo"></strong><span id="reserve"></span>
+    <div class="track"><div id="ammo-fill"></div></div>
+    <div class="track"><div id="heat-fill"></div></div>
+  </aside>
+  <div id="breach-note" aria-live="polite" hidden></div>
+  <button id="btn-melee" class="action" hidden aria-keyshortcuts="F">
+    <svg class="push" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 29L21 3m0 26 9-26M20 7h8M18 13h8m-10 6h8m-10 6h8M1 12h11M7 7l5 5-5 5"/></svg>
+    <svg class="slash" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 21L28 2q-1 10-16 22M5 16l11 11m-8-6-6 6 3 3 6-6"/></svg>
+    <svg class="punch" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 27v-3l-4-7V9q0-5 6-4 2-4 6-1 5-2 6 2 6-1 6 4v7l-5 7v4H8zM10 5v7m6-8v8m6-6v6M4 12h13c3 0 3 5 0 5h-6m5 0 2 4M9 24h14"/></svg>
+    <strong id="melee-label">出拳</strong><small id="melee-sub">连击</small><kbd>F</kbd>
+  </button>
+  <button id="btn-special" class="action" aria-keyshortcuts="E">
+    <svg><use href="#burst"/></svg><strong id="special-label"></strong><small id="special-sub"></small><kbd>E</kbd>
+  </button>
+</div>
+<section id="showdown" aria-live="polite">
+  <div class="opponent"><small><i id="round-number"></i><span id="round-name"></span></small><strong>完颜宗望</strong><small>气血 <b id="round-hp"></b></small></div>
+  <div class="command"><strong id="round-cue"></strong><small>点按战场<span class="key-note"> 或按 F</span></small></div>
+  <button class="action" id="btn-clash" aria-keyshortcuts="F Space" hidden>
+    <strong id="clash-action"></strong><small>点按</small>
+  </button>
+</section>
+<dialog id="panel">
+  <button id="close-panel" aria-label="关闭"><svg><use href="#close"/></svg></button>
+  <div class="location">汴京宣化门</div>
+  <h2 id="panel-title"></h2>
+  <section id="chapter-list">
+    <button id="btn-enter-wall"><span>壹</span>死守宣化门<small>90 秒</small></button>
+    <button id="btn-enter-cavalry"><span>贰</span>策马追击<small>75 秒</small></button>
+    <button id="btn-enter-duel"><span>终</span>马上决战<small>两合 · 试演</small></button>
+  </section>
+  <section id="options">
+    <p>按住战场拖动瞄准，持续连射。松开停火。</p>
+    <p>按住左下角防御<span class="key-note">（空格）</span>。城头伏身躲箭和飞石，马背举盾挡箭和亲兵。防御时自动散热换弹。</p>
+    <p>右侧亮起时点按推梯<span class="key-note">（F）</span>。敌兵翻墙后，点他一次挥刀，再点一次出拳。看准他抬手的时机可一击反制。</p>
+    <p>轻点右下角释放技能<span class="key-note">（E）</span>。守城可引爆油车。追击时打破完颜宗望的护甲，两马相交，见金圈点一下战场。初合架刀，再合斩将。</p>
+    <div class="line"><label for="quality">画质</label><select id="quality"><option value="auto">自适应</option><option value="high">高精度</option><option value="low">流畅</option></select>
+    <button id="clean">隐藏 HUD</button></div>
+    <div class="line"><small id="fps-badge"></small><button id="home">返回主界面</button></div>
+    <button class="primary" id="resume">继续战役</button>
+  </section>
+</dialog>
+<section id="result">
+  <canvas id="report" width="1080" height="1440" aria-label="大宋新史战报"></canvas>
+  <section>
+    <div id="result-kicker" class="location"></div>
+    <h2 id="result-title"></h2><p id="result-summary"></p>
+    <nav><button class="primary" id="retry">重试本幕</button><button id="save">保存战报</button><button id="return">返回主界面</button></nav>
+  </section>
+</section>
+<dialog id="poster-view" aria-label="战报原图">
+  <img alt="大宋新史战报原图">
+  <form method="dialog"><span>长按图片保存战报</span><button>关闭</button></form>
+</dialog>
+</body>
+</html>
