@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="80" viewBox="0 0 960 80" preserveAspectRatio="none">
+<defs>
+ <linearGradient id="g" x1="0" y1="0" x2=".88" y2=".23">
+  <stop stop-color="#825634"/><stop offset=".09" stop-color="#dcb373"/><stop offset=".16" stop-color="#ffe0a1"/><stop offset=".35" stop-color="#96734a"/><stop offset=".55" stop-color="#d6b277"/><stop offset=".78" stop-color="#bb8a50"/><stop offset="1" stop-color="#f7d595"/>
+ </linearGradient>
+ <g id="a">
+  <path fill="url(#g)" d="M2 41c38-1 45-32 82-27 27 3 27 18 51 21L398 38l-3 3-258-1C89 41 92 2 49 24q-25 19-47 17M37 48c33-35 45-27 69-8-15 3-28 18-48 18 15-5 19-16 36-20-21-18-34-3-57 10M92 54c21-19 41 4 64-5l99-3-76 5-22 3c-22 8-35-9-65 0"/>
+  <path fill="none" stroke="url(#g)" stroke-width="3" d="M8 47c38-4 40-28 67-25 20 2 28 23 59 23l150-1m7 0h6m5 0 85-2M52 51c20-3 36-18 20-18-6 0-7 9-1 7M122 30c-9-11 5-15 8-8q1 6-4 4m-5 1c10 9 26-5 56 2l32 2"/>
+  <path fill="#daba83" fill-rule="evenodd" d="M75 10q24 0 38 14l-6-15 9 17q-1 6-7 3Q91 12 75 10M57 57l-6-5-5 6 6 5zM105 58l26-2q-6 2-7 12l-7-5-14 1 15-4 4 3 1-4zM38 41L15 53l9-1zM389 40l17-11 15 11-15 11zM396 40l10-7 9 7-9 7zM401 40l5-4 5 4-5 4z"/>
+  <path fill="#fce6bd" d="M396 28l-15 6-41-2 40-1zM396 52l-16-6-33 2 31 1zM96 44q-13 7-13 14l10-2-7 7 1-8zM49 23l24-6-10-1zM149 39l92-.5-52-1z"/>
+ </g>
+</defs>
+<use xlink:href="#a"/><use xlink:href="#a" transform="translate(960) scale(-1 1)"/>
+</svg>
