@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="224" height="224" viewBox="0 0 224 224">
+<defs>
+ <linearGradient id="metal" x1="0" y1=".04" x2=".8" y2=".5">
+  <stop stop-color="#825a39"/><stop offset=".14" stop-color="#ffdf99"/><stop offset=".33" stop-color="#b47c42"/><stop offset=".6" stop-color="#f3d396"/><stop offset=".8" stop-color="#ad804d"/><stop offset="1" stop-color="#c39354" stop-opacity=".04"/>
+ </linearGradient>
+ <g id="wing">
+  <path fill="url(#metal)" d="M27 5l-6 7h41l3-3h71l8 3h77L153 9l-13-4-83 2zM38 20c43-7 82 28 53 37-9 3-18-2-17-11q2-10 14-6-6 0-6 5c0 8 14 6 9-3-8-14-37-21-53-22M50 31c16-2 21 26 48 33 15 4 36-3 50-18 14-16 24-22 63-32-28 10-42 13-64 39-38 42-72 12-85-10q-6-10-12-12M51 14l89 1 29 6 39-3-41 7-31-7-83-1z"/>
+  <path fill="none" stroke="url(#metal)" stroke-width="3.2" d="M82 26c27 0 22 25 38 24 15 0 14-21 4-21-9 0-10 13-1 9m-16-12c-1-10 36-6 44 1l6 7-9 2-4-5m-8 6c4 14-7 21-24 22m35-20-7 7m-79-2-14-7c-18-8-17 18-5 15 7-1 4-10-1-7"/>
+  <path fill="#e6c184" d="M29 16l-7 3 7 3 12-3zM109 27l-7 4 8 9 4-9zM8 20l-4 6 5 1 5-5zM82 68q9 8 30 8-17 5-30-8"/>
+  <path fill="none" stroke="#d5a567" stroke-width="2" d="M35 23q19 2 22 6m82 21 11-11"/>
+ </g>
+</defs>
+<use xlink:href="#wing"/><use xlink:href="#wing" transform="matrix(0 1 1 0 0 0)"/>
+<path fill="url(#metal)" fill-rule="evenodd" d="M4 4l21 1-5 4H9l-1 11-4 6zM13 13h5v5h-5zM17 17q0 16 17 18 0-14-17-18M21 21q3 8 9 9-3-7-9-9M51 53q24 2 29 23l-12-4 4 12-13-9zM56 58l11 11 6 1q-6-9-17-12"/>
+</svg>
