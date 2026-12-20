@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#111519">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>重演历史 · Replay History</title>
+<meta name="description" content="回到汴京守城，奔赴临安劫狱。选择一段历史，亲手改变它的结局。"><meta property="og:title" content="重演历史 · Replay History"><meta property="og:type" content="website"><meta property="og:description" content="回到汴京守城，奔赴临安劫狱。选择一段历史，亲手改变它的结局。">
+<style>
+html,body,#episode-frame,#transition{margin:0;border:0;width:100%;height:100%;overflow:hidden;background:#101417}
+#episode-frame,#transition{position:fixed;inset:0;display:block}
+#transition{z-index:1000;display:grid;align-content:center;justify-items:center;background:#101417ed;color:#f4dfb9;font-family:STKaiti,KaiTi,serif;text-align:center}
+#transition[hidden],#series-home[hidden]{display:none!important}
+#transition strong{font-weight:500;font-size:clamp(19px,5vw,28px);letter-spacing:.13em}
+#transition p{margin:1em 0 2em;font-size:15px;color:#ddd4c4}
+#transition a,#transition button{display:inline-block;color:#edce93;text-decoration:none;padding:14px;background:none;border:0;cursor:pointer;font-family:inherit;font-size:16px}
+#transition a[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+#transition{animation:appear .18s ease-out both}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+}
+</style>
+</head>
+<body>
+<template id="home-fragment"><main id="series-home" hidden aria-label="游戏主页">
+<style>
+@font-face{font-family:SeriesInk;src:url("/xuanhuamen/series-07/art/titles.woff2") format('woff2');font-display:swap}
+#series-home{
+  height:100%;overflow:auto;box-sizing:border-box;isolation:isolate;
+  --edge:clamp(14px,4.3vmin,44px);
+  padding:max(10px,env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right)) max(var(--edge),env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left));
+  color:#faebce;background:radial-gradient(ellipse at 45% 22%,#33363466,transparent 70%),linear-gradient(140deg,#10191e,#080d11 60%,#191511);
+  font-family:"Songti SC",STSong,"Noto Serif CJK SC",SimSun,serif
+}
+#series-home:not([hidden]){display:flex;flex-direction:column;align-items:center;justify-content:safe center}
+#series-home *{box-sizing:border-box}
+#series-home header{display:grid;place-items:center;flex:none;padding:clamp(7px,2vh,24px) 0 clamp(16px,3.4vh,40px)}
+#series-home h1,#series-home h2{font-family:SeriesInk,STKaiti,KaiTi,serif;font-weight:normal;margin:0;line-height:1.1}
+#series-home h1{font-size:clamp(32px,min(10vw,5.8vh),62px);letter-spacing:.12em;text-indent:.12em}
+#series-home header p{display:flex;align-items:center;gap:1.2em;margin:.6em 0 0;color:#d5b885;font:500 clamp(10px,1.4vh,14px)/1 Georgia,serif;letter-spacing:.28em}
+#series-home header p:before,#series-home header p:after{content:"";width:5em;height:1px;background:linear-gradient(90deg,transparent,#bb9560)}
+#series-home header p:after{transform:scaleX(-1)}
+#series-home nav{display:grid;flex:1;min-height:414px;grid-template-rows:repeat(2,minmax(0,1fr));width:min(100%,62vh,660px);max-height:1100px;gap:clamp(14px,2.1vh,24px)}
+#series-home a{
+  display:flex;position:relative;isolation:isolate;overflow:hidden;align-items:flex-end;justify-content:space-between;
+  padding:clamp(19px,3.4vh,42px) clamp(22px,6.8vw,44px);
+  text-decoration:none;color:inherit;background:#131c24;box-shadow:0 10px 30px #0005;
+  border:1px solid #aa9162;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  --portrait:url('/xuanhuamen/series-07/art/girl.webp');--scene:url('/xuanhuamen/series-07/art/siege.webp')
+}
+#series-home a+a{--portrait:url('/xuanhuamen/series-07/art/yue.webp');--scene:url('/xuanhuamen/series-07/art/army.webp');background:#382019}
+#series-home .poster,#series-home .poster:before,#series-home .poster:after,#series-home a:before,#series-home a:after{
+  content:"";position:absolute;inset:0;pointer-events:none
+}
+#series-home .poster{z-index:-3;transition:transform .7s ease}
+#series-home .poster:before{background:var(--portrait) center 47%/cover no-repeat;bottom:32%}
+#series-home a+a .poster:before{background-position:center 35%;filter:sepia(.28) saturate(1.18)}
+#series-home .poster:after{
+  top:39%;background:var(--scene) center 27%/cover no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 42%);mask-image:linear-gradient(transparent,#000 42%)
+}
+#series-home a:before{z-index:-2;background:radial-gradient(ellipse at 50% 32%,transparent 34%,#00132b6b 92%),linear-gradient(0deg,#071018 1%,#06111de0 13%,#0a172459 35%,transparent 62%)}
+#series-home a+a:before{background:radial-gradient(ellipse at 50% 32%,transparent 34%,#35130577 94%),linear-gradient(0deg,#180f0b 2%,#211008dc 14%,#31140833 40%,transparent 65%)}
+#series-home a:after{inset:6px;border:1px solid #ebcf9380}
+#series-home .seal{
+  position:absolute;top:0;left:clamp(21px,5.8vw,44px);padding:15px 6px 9px;writing-mode:vertical-rl;
+  font-weight:600;font-size:clamp(13px,1.8vh,17px);letter-spacing:.2em;line-height:1.2;
+  background:linear-gradient(#6f120f,#a5271c);border:1px solid #efd59e;box-shadow:0 2px 6px #1508004d,inset 0 0 0 2px #861e14,inset 0 0 0 3px #eacb7580;color:#fff0cf
+}
+#series-home h2{color:#fff0ce;font-size:clamp(36px,min(13.8vw,6.55vh),76px);letter-spacing:.04em;text-shadow:0 3px 9px #000a,0 1px 1px #582518}
+#series-home .caption{display:block;margin:.45em 0 0 .23em;letter-spacing:.14em;font-weight:600;color:#fbdeae;font-size:clamp(14px,min(3.9vw,2vh),19px);text-shadow:0 2px 4px #000}
+#series-home svg{width:clamp(36px,5.4vh,56px);margin-bottom:1px;color:#ecce92;fill:#070a0d44;stroke:currentColor;stroke-width:1.25;transition:transform .3s}
+#series-home a:focus-visible{outline:2px solid #ffc46d;outline-offset:3px}
+#series-home a:active{filter:brightness(1.2)}
+@media(prefers-reduced-motion:no-preference){
+  #series-home h2>span{display:inline-block;animation:seriesInk .76s cubic-bezier(.19,.65,.24,1) both}
+  #series-home h2>span:nth-child(2){animation-delay:.13s}
+  #series-home h2>span:nth-child(3){animation-delay:.26s}
+  @keyframes seriesInk{
+    from{opacity:0;filter:blur(.09em);transform:translate(-.05em,.14em) rotate(-4deg)}
+    to{opacity:1;filter:blur(0);transform:none}
+  }
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #series-home a:hover .poster{transform:scale(1.045)}
+  #series-home a:hover svg{transform:translateX(3px)}
+}
+@media(min-aspect-ratio:4/5){
+  #series-home nav{grid-template-rows:1fr;grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,141vh,1070px);max-height:min(75vw,720px);min-height:193px;gap:clamp(14px,3.2vw,40px)}
+  #series-home a{padding:clamp(15px,4vh,48px) clamp(16px,3vw,44px)}
+  #series-home h2{font-size:clamp(28px,min(6.5vw,8vh),76px)}
+  #series-home .caption{font-size:clamp(12px,min(2.1vw,2.3vh),20px)}
+}
+@media(max-height:510px){
+  #series-home header{padding:0 0 10px}
+  #series-home header p{display:none}
+  #series-home h1{font-size:27px}
+  #series-home .seal{font-size:12px;left:16px;padding:10px 5px 6px}
+}
+</style>
+<header><h1>重演历史</h1><p lang="en">REPLAY HISTORY</p></header>
+<nav aria-label="选择游戏">
+  <a data-episode="xuanhuamen" href="/xuanhuamen/series-07/xuanhuamen/">
+    <div class="poster" aria-hidden="true"></div>
+    <span class="seal">第一集</span>
+    <div><h2>一夫当关</h2><span class="caption">汴京 · 守住宣化门</span></div>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M13 24h22m-8-8 8 8-8 8" fill="none" stroke-width="1.7"/></svg>
+  </a>
+  <a data-episode="fengboting" href="/xuanhuamen/series-07/fengboting/">
+    <div class="poster" aria-hidden="true"></div>
+    <span class="seal">第二集</span>
+    <div><h2 aria-label="风波亭"><span>风</span><span>波</span><span>亭</span></h2><span class="caption">临安 · 劫狱救岳飞</span></div>
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M13 24h22m-8-8 8 8-8 8" fill="none" stroke-width="1.7"/></svg>
+  </a>
+</nav>
+</main>
+</template>
+<section id="transition" hidden aria-live="polite">
+  <strong></strong><p></p>
+  <div><button type="button">返回</button><a hidden>直接打开</a></div>
+</section>
+<script>function createPlayer(d,c){const l=document.getElementById("transition"),P=l.querySelector("a"),p=new Map,q=new Map,V=new Map(Object.keys(c).map(e=>[c[e].path,e])),I=e=>e==="xuanhuamen"?"fengboting":"xuanhuamen";let w,a,T,y,E,_=0,W=!!window.WeixinJSBridge;function z(){W&&a?.contentDocument?.dispatchEvent(new a.contentWindow.Event("WeixinJSBridgeReady"))}document.addEventListener("WeixinJSBridgeReady",()=>{W=!0,z()});const C=c.home.path==="/xuanhuamen/series-07/",L=C&&location.origin==="https://kunlunliu2007.github.io",x=!!globalThis.crypto?.subtle&&(L||c.home.path==="/"&&["https://replayhistory.pages.dev","https://replayhistory.space"].includes(location.origin)),X=x&&d==="fengboting"&&/MicroMessenger/i.test(navigator.userAgent);let j=0;async function Y(e,n,o,t,r){const i=await fetch(e,{credentials:"omit",referrerPolicy:"no-referrer",redirect:"error",signal:o,cache:r?"reload":"default",...x?{}:{mode:"same-origin",integrity:n.integrity}});if(!i.ok)throw Error("HTTP "+i.status);let s;if(i.body?.getReader){s=new Uint8Array(n.size);const m=i.body.getReader();let f=0;for(;;){const{done:A,value:b}=await m.read();if(A)break;if(b.length+f>s.length)throw m.cancel(),Error("oversize");s.set(b,f),f+=b.length,t(f)}if(f!==n.size)throw Error("truncated")}else s=new Uint8Array(await i.arrayBuffer());if(s.length!==n.size)throw Error("length");if(globalThis.crypto?.subtle){const m=new Uint8Array(await crypto.subtle.digest("SHA-256",s));if("sha256-"+btoa(String.fromCharCode(...m))!==n.integrity)throw Error("checksum")}const u=new TextDecoder().decode(s);if(!u.includes("<title>"+n.title+"</title>")||!u.includes("</html>"))throw Error("Invalid entry");return u}function G(e,n){const o=C?"/xuanhuamen/series-07/"+e.asset.slice(1):e.asset,t=L?"https://replayhistory.space"+e.asset:"https://kunlunliu2007.github.io/xuanhuamen/series-07/"+e.asset.slice(1),r=x?[o,t]:[o],i=L||X&&e===c.fengboting;return new Promise((s,u)=>{const m=new AbortController;let f,A,b,U=0,H=0,v=!1;const ne=setTimeout(()=>M(Error("timeout")),i?45e3:16e3);function M(g,B){v||(v=!0,clearTimeout(f),clearTimeout(A),clearTimeout(ne),clearTimeout(b),m.abort(),g?u(g):s(B))}function Q(g=1900){v||(clearTimeout(f),r.length&&(f=setTimeout(O,g)),i&&(clearTimeout(A),A=setTimeout(()=>M(Error("idle")),14e3)))}function O(){if(v||!r.length)return;const g=r.shift();let B=0;H++,Q(i?1100:1900),Y(g,e,m.signal,h=>{U=Math.max(U,h),(!B&&h||h-B>=4096||h===e.size)&&(Q(),B=h)},n).then(h=>{v||(e===c.fengboting&&(j=g===t?Date.now()+6e4:0),M(null,h))},h=>{v||(H--,r.length?O():H||M(h))})}x&&(b=setTimeout(()=>{U<e.size*.32&&O()},4200)),O()})}function K(e){if(p.has(e))return Promise.resolve(p.get(e));if(q.has(e))return q.get(e);const n=G(c[e],!1).catch(async o=>{if(!x)throw o;return await new Promise(t=>setTimeout(t,420)),G(c[e],!0)}).then(o=>(p.set(e,o),o)).finally(()=>q.delete(e));return q.set(e,n),n}function D(e){navigator.connection?.saveData||K(e).catch(()=>{})}function J(e){return!e.defaultPrevented&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey}function Z(){if(!w){const e=document.getElementById("home-fragment");e.replaceWith(e.content),w=document.getElementById("series-home");for(const n of w.querySelectorAll("a[data-episode]")){const o=n.dataset.episode;c[o]?.asset&&(n.addEventListener("pointerdown",()=>D(o)),n.addEventListener("focus",()=>D(o)),n.addEventListener("click",t=>{J(t)&&(t.preventDefault(),S(o,!0))}))}}w.hidden=!1,l.hidden=!0}function ee(e,n){C&&e.addEventListener("DOMContentLoaded",()=>{for(const r of e.querySelectorAll("a[data-series-home], #chapter-list a, #previous-episode, #next-episode"))r.hasAttribute("data-series-home")?r.setAttribute("href",c.home.path):r.origin===location.origin&&["/fengboting/","/xuanhuamen/"].includes(r.pathname)&&r.setAttribute("href","/xuanhuamen/series-07/"+r.pathname.slice(1)+r.search+r.hash)},{once:!0}),e.addEventListener("click",r=>{if(!J(r))return;n==="xuanhuamen"&&r.target.closest("#chapters")&&D(I(n));const i=r.target.closest("a[data-series-home], #chapter-list a, #previous-episode, #next-episode");if(!i)return;const s=i.hasAttribute("data-series-home")?"home":I(n);i.origin!==location.origin||i.pathname!==c[s].path||(r.preventDefault(),S(s,!0,i.id==="next-episode"))},!0);const o=n==="xuanhuamen",t=o?'body[data-phase="result"] #next-episode:not([hidden])':'main[data-scene="win"]';T=new MutationObserver(()=>{e.querySelector(t)&&(T.disconnect(),D(I(n)))}),T.observe(e,{subtree:!0,attributes:!0,attributeFilter:[o?"data-phase":"data-scene"]})}function te(){if(!a||E)return E;T.disconnect();const e=a.contentWindow;e.dispatchEvent(new e.Event("pagehide"));for(const t of e.document.querySelectorAll("audio,video"))t.pause();const o=[e.__fbtContext,e.__cityContext||e.cityEntry?.audio?.ctx].filter(t=>t&&t.state!=="closed").map(async t=>{try{await t.suspend()}catch{}try{await t.close()}catch{}});if(o.length)return E=Promise.race([Promise.all(o),new Promise(t=>setTimeout(t,180))]).finally(()=>{E=null}),E}function F(e){a?.remove(),a=T=null,y=e;const{title:n,preview:o}=c[e];if(document.title=n,document.head.querySelectorAll('meta[property^="og:"],meta[name^="twitter:"],meta[name="description"]').forEach(i=>i.remove()),document.head.insertAdjacentHTML("beforeend",o.join("")),e==="home")return Z();w&&(w.hidden=!0),a=document.createElement("iframe"),a.id="episode-frame",a.title=n,a.allow="autoplay; fullscreen; web-share; clipboard-write",document.body.append(a);const t=a.contentDocument;t.open();const r=a.contentWindow;return e==="fengboting"&&Date.now()<j&&(r.__fbtPreferMirror=!0),(r.location.href!==location.href||t.baseURI!==location.href)&&r.history.replaceState(null,"",location.href),ee(t,e),t}function $(e){e.close(),z(),l.hidden=!0}function N(){_++,l.hidden=!0,a?.focus()}l.querySelector("button").onclick=()=>y?N():S("home",!0);async function S(e,n,o=!1){const t=++_,r=c[e].path;e!=="home"&&!p.has(e)&&(l.querySelector("strong").textContent=y?c[e].title:"绍兴十一年 · 临安",l.querySelector("p").textContent="正在进入…",P.hidden=!0,l.hidden=!1);let i;try{e!=="home"&&(i=p.get(e)??await K(e))}catch{if(t!==_)return;l.querySelector("p").textContent="网络不畅，请稍后再试",P.href=y?r:location.href,P.textContent=y?"直接打开":"重新加载",P.hidden=!1;return}if(t!==_)return;const s=te();if(s&&await s,t!==_)return;n&&history.pushState(null,"",r);const u=F(e);e!=="home"&&(u.write(i),$(u),o&&u.getElementById("launch")?.click(),a.focus())}if(window.addEventListener("popstate",()=>{const e=V.get(location.pathname.replace(/\/index\.html$/,"/"));e&&e!==y?S(e,!1):N()}),d==="fengboting"&&(C||c[d].path==="/fengboting/")){S(d,!1);return}let k=F(d),R=[];if(d!=="home")return e=>{e!==void 0?(R.push(e),k===a?.contentDocument&&k.write(e)):(p.set(d,R.join("")),k===a?.contentDocument&&$(k),k=null,R=null),document.currentScript?.remove()}}
+;const stream=createPlayer("home",{"home":{"title":"重演历史 · Replay History","path":"/xuanhuamen/series-07/","preview":["\u003cmeta name=\"description\" content=\"回到汴京守城，奔赴临安劫狱。选择一段历史，亲手改变它的结局。\">","\u003cmeta property=\"og:title\" content=\"重演历史 · Replay History\">","\u003cmeta property=\"og:type\" content=\"website\">","\u003cmeta property=\"og:description\" content=\"回到汴京守城，奔赴临安劫狱。选择一段历史，亲手改变它的结局。\">"]},"xuanhuamen":{"title":"汴京宣化门：一夫当关","path":"/xuanhuamen/series-07/xuanhuamen/","asset":"/xuanhuamen/assets/menu-d6b243c7ec8baa3081.txt","size":522542,"integrity":"sha256-1rJDx+yLqjCBgmVWSBPtt7GiGiB7EacxmM2piKJfK0U=","preview":["\u003cmeta name=\"description\" content=\"带着一挺机枪回到北宋，你能守住汴京吗？守城、破阵、追击完颜宗望。手机点开即玩。\">","\u003cmeta property=\"og:title\" content=\"汴京宣化门 · 一夫当关\">","\u003cmeta property=\"og:type\" content=\"website\">","\u003cmeta property=\"og:description\" content=\"风雪夜，一人一枪。城门背后，是汴京的万家灯火。\">","\u003cmeta name=\"twitter:card\" content=\"summary_large_image\">","\u003cmeta property=\"og:image\" content=\"https://replayhistory.space/xuanhuamen/ink/invite234.jpg\">","\u003cmeta property=\"og:image:width\" content=\"1200\">","\u003cmeta property=\"og:image:height\" content=\"630\">","\u003cmeta name=\"twitter:image\" content=\"https://replayhistory.space/xuanhuamen/ink/invite234.jpg\">"]},"fengboting":{"title":"风波亭 · 劫狱救岳飞","path":"/xuanhuamen/series-07/fengboting/","asset":"/fengboting/assets/menu-4c0aa08fcf2e9974b1.txt","size":350348,"integrity":"sha256-TAqgj88umXSxg/tYkG7d/BmxkGiJSGEunc81Swniyc8=","preview":[]}})</script>
+
+</body>
+</html>
