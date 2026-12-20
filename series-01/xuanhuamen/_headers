@@ -1,0 +1,62 @@
+/xuanhuamen/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-218/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-219/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-220/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-222/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-222/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-225/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-225/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-226/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-226/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-227/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-227/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-228/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-228/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-229/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-229/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-230/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-230/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/street-232/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/ink/reel-232/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/xuanhuamen/
+  Cache-Control: public, max-age=180, stale-while-revalidate=3600, stale-if-error=86400
